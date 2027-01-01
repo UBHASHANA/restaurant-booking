@@ -14,9 +14,10 @@ A lightweight, responsive restaurant menu and table reservation website built wi
 3. Open `index.html` in any modern browser (or run VS Code **Live Server**). No build step, API keys, or backend setup required.
 
 ## Screenshots
-- `screenshots/menu.png` — Category-grouped menu view
-- `screenshots/validation.png` — Inline form validation errors
-- `screenshots/confirmation.png` — Reservation confirmation summary
+![Menu View](menu.png)
+![Validation Errors](validation.png)
+![Confirmation Summary](confirmation.png)
+![Mobile View](mobile.png)
 
 ## Privacy & Security Note
 No API keys, secrets, or real personal customer data are stored in this repository. Bookings are demo-only and kept in `sessionStorage` until reset.
