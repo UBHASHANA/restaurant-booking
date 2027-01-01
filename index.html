@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spice Route Bistro | Menu & Table Booking</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="logo">Spice Route <span>Bistro</span></a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#book" class="btn-nav">Book a Table</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <h1>Fresh Flavours, Reserved Anytime</h1>
+        <p>
+          Skip the phone wait. Browse our menu and book your table online
+          24/7—even outside opening hours.
+        </p>
+        <div class="hero-actions">
+          <a href="#book" class="btn btn-primary">Book a Table</a>
+          <a href="#menu" class="btn btn-secondary">Explore Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section (Grouped by Category) -->
+    <section id="menu" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Menu</h2>
+          <p>Carefully crafted dishes grouped by category.</p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="category-tabs" role="tablist" aria-label="Menu categories">
+          <button class="tab-btn active" data-category="All" role="tab" aria-selected="true">All</button>
+          <button class="tab-btn" data-category="Starters" role="tab" aria-selected="false">Starters</button>
+          <button class="tab-btn" data-category="Mains" role="tab" aria-selected="false">Mains</button>
+          <button class="tab-btn" data-category="Desserts" role="tab" aria-selected="false">Desserts</button>
+          <button class="tab-btn" data-category="Drinks" role="tab" aria-selected="false">Drinks</button>
+        </div>
+
+        <!-- JavaScript will render grouped menu categories here -->
+        <div id="menu-container" class="menu-container"></div>
+      </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section id="book" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Reserve a Table</h2>
+          <p>Fill in your details below to get an instant booking confirmation.</p>
+        </div>
+
+        <div class="booking-card">
+          <!-- Booking Form -->
+          <form id="booking-form" novalidate>
+            <div class="form-grid">
+              <!-- Full Name -->
+              <div class="form-group">
+                <label for="fullName">Full Name <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  placeholder="e.g., Arjun Kumar"
+                  autocomplete="name"
+                />
+                <small class="error-msg" id="error-fullName" aria-live="polite"></small>
+              </div>
+
+              <!-- Email or Phone -->
+              <div class="form-group">
+                <label for="contact">Email or Phone <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="contact"
+                  name="contact"
+                  placeholder="e.g., name@example.com or 9876543210"
+                />
+                <small class="error-msg" id="error-contact" aria-live="polite"></small>
+              </div>
+
+              <!-- Date -->
+              <div class="form-group">
+                <label for="date">Date <span class="required">*</span></label>
+                <input type="date" id="date" name="date" />
+                <small class="error-msg" id="error-date" aria-live="polite"></small>
+              </div>
+
+              <!-- Time Slot -->
+              <div class="form-group">
+                <label for="time">Time <span class="required">*</span></label>
+                <select id="time" name="time">
+                  <option value="">-- Select a time slot --</option>
+                  <option value="12:00 PM">12:00 PM</option>
+                  <option value="01:00 PM">01:00 PM</option>
+                  <option value="02:00 PM">02:00 PM</option>
+                  <option value="06:00 PM">06:00 PM</option>
+                  <option value="07:00 PM">07:00 PM</option>
+                  <option value="08:00 PM">08:00 PM</option>
+                  <option value="09:00 PM">09:00 PM</option>
+                  <option value="10:00 PM">10:00 PM</option>
+                </select>
+                <small class="error-msg" id="error-time" aria-live="polite"></small>
+              </div>
+
+              <!-- Party Size -->
+              <div class="form-group">
+                <label for="partySize">Party Size (Guests) <span class="required">*</span></label>
+                <input
+                  type="number"
+                  id="partySize"
+                  name="partySize"
+                  min="1"
+                  max="12"
+                  placeholder="1 to 12 guests"
+                />
+                <small class="error-msg" id="error-partySize" aria-live="polite"></small>
+              </div>
+
+              <!-- Special Requests (Optional) -->
+              <div class="form-group form-group-full">
+                <label for="notes">Special Requests (Optional)</label>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  rows="3"
+                  placeholder="Window seat, birthday setup, allergies..."
+                ></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Confirm Reservation</button>
+          </form>
+
+          <!-- Confirmation Screen (Hidden until valid submit) -->
+          <div id="confirmation-screen" class="confirmation-screen hidden" aria-live="polite">
+            <div class="success-badge">✓</div>
+            <h3>Reservation Confirmed!</h3>
+            <p class="confirm-subtitle">
+              Your table at <strong>Spice Route Bistro</strong> is reserved.
+              Here is your booking summary:
+            </p>
+
+            <div class="summary-box" id="booking-summary">
+              <!-- JavaScript will insert booking summary details here -->
+            </div>
+
+            <button type="button" id="new-booking-btn" class="btn btn-secondary">
+              Book Another Table
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Spice Route Bistro</strong> · Open Daily: 12:00 PM – 11:00 PM</p>
+      <p class="footer-note">Demo project built with HTML, CSS, and JavaScript. No real personal data is stored.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
