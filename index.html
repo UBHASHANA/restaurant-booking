@@ -3,181 +3,304 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spice Route Bistro | Menu & Table Booking</title>
+  <title>Tasty Bites — Fine Dining & Table Reservations</title>
+
+  <!-- Browser Tab Icon & Mobile/Desktop App Icon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#d4a243" />
+
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Navigation Bar -->
+  <!-- Header / Navigation -->
   <header class="navbar">
-    <div class="container nav-content">
-      <a href="#home" class="logo">Spice Route <span>Bistro</span></a>
-      <nav aria-label="Primary navigation">
-        <ul class="nav-links">
-          <li><a href="#menu">Menu</a></li>
-          <li><a href="#book" class="btn-nav">Book a Table</a></li>
-        </ul>
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <img src="favicon.svg" alt="Tasty Bites Logo" class="brand-icon" />
+        <div>
+          <span class="brand-name">Tasty Bites</span>
+          <span class="brand-sub">FINE DINING</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#book">Reserve Table</a>
+        <a href="#bookings-history" id="myBookingsNav">My Bookings (<span id="bookingCount">0</span>)</a>
       </nav>
+      <a href="#book" class="btn btn-gold btn-sm">Book Now</a>
     </div>
   </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-      <div class="container hero-content">
-        <h1>Fresh Flavours, Reserved Anytime</h1>
-        <p>
-          Skip the phone wait. Browse our menu and book your table online
-          24/7—even outside opening hours.
-        </p>
-        <div class="hero-actions">
-          <a href="#book" class="btn btn-primary">Book a Table</a>
-          <a href="#menu" class="btn btn-secondary">Explore Menu</a>
-        </div>
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <span class="hero-badge">✦ OPEN DAILY • 11:30 AM – 11:00 PM</span>
+      <h1>Crafted Flavours.<br />Unforgettable Evenings.</h1>
+      <p>Experience contemporary Indian &amp; global fine dining. Browse our curated seasonal menu and reserve your preferred table in seconds.</p>
+      <div class="hero-actions">
+        <a href="#book" class="btn btn-gold">Reserve a Table</a>
+        <a href="#menu" class="btn btn-outline">Explore Menu</a>
       </div>
-    </section>
-
-    <!-- Menu Section (Grouped by Category) -->
-    <section id="menu" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2>Our Menu</h2>
-          <p>Carefully crafted dishes grouped by category.</p>
-        </div>
-
-        <!-- Category Filter Buttons -->
-        <div class="category-tabs" role="tablist" aria-label="Menu categories">
-          <button class="tab-btn active" data-category="All" role="tab" aria-selected="true">All</button>
-          <button class="tab-btn" data-category="Starters" role="tab" aria-selected="false">Starters</button>
-          <button class="tab-btn" data-category="Mains" role="tab" aria-selected="false">Mains</button>
-          <button class="tab-btn" data-category="Desserts" role="tab" aria-selected="false">Desserts</button>
-          <button class="tab-btn" data-category="Drinks" role="tab" aria-selected="false">Drinks</button>
-        </div>
-
-        <!-- JavaScript will render grouped menu categories here -->
-        <div id="menu-container" class="menu-container"></div>
+      <div class="hero-stats">
+        <div><strong>20+</strong><span>Signature Dishes</span></div>
+        <div><strong>4.9 ★</strong><span>Guest Rating</span></div>
+        <div><strong>Instant</strong><span>Digital Receipt</span></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Booking Form Section -->
-    <section id="book" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <h2>Reserve a Table</h2>
-          <p>Fill in your details below to get an instant booking confirmation.</p>
+  <!-- Menu Section -->
+  <section id="menu" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">OUR COLLECTION</span>
+        <h2>Curated Menu</h2>
+        <p>Filter by category, search dishes, or toggle Vegetarian options.</p>
+      </div>
+
+      <div class="menu-controls">
+        <div class="search-wrap">
+          <input type="text" id="menuSearch" placeholder="Search dishes (e.g., Biryani, Paneer, Lava Cake)..." aria-label="Search menu" />
         </div>
+        <label class="veg-toggle">
+          <input type="checkbox" id="vegOnlyToggle" />
+          <span class="toggle-slider"></span>
+          <span>Veg Only</span>
+        </label>
+      </div>
 
-        <div class="booking-card">
-          <!-- Booking Form -->
-          <form id="booking-form" novalidate>
-            <div class="form-grid">
-              <!-- Full Name -->
-              <div class="form-group">
-                <label for="fullName">Full Name <span class="required">*</span></label>
-                <input
-                  type="text"
-                  id="fullName"
-                  name="fullName"
-                  placeholder="e.g., Arjun Kumar"
-                  autocomplete="name"
-                />
-                <small class="error-msg" id="error-fullName" aria-live="polite"></small>
-              </div>
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab active" data-category="All">All</button>
+        <button class="tab" data-category="Starters">Starters</button>
+        <button class="tab" data-category="Mains">Mains</button>
+        <button class="tab" data-category="Breads & Rice">Breads &amp; Rice</button>
+        <button class="tab" data-category="Desserts">Desserts</button>
+        <button class="tab" data-category="Drinks">Drinks</button>
+      </div>
 
-              <!-- Email or Phone -->
-              <div class="form-group">
-                <label for="contact">Email or Phone <span class="required">*</span></label>
-                <input
-                  type="text"
-                  id="contact"
-                  name="contact"
-                  placeholder="e.g., name@example.com or 9876543210"
-                />
-                <small class="error-msg" id="error-contact" aria-live="polite"></small>
-              </div>
+      <div id="menuGrid" class="menu-grid"></div>
+      <p id="emptyMenuMsg" class="empty-state hidden">No dishes match your search. Try clearing the filter.</p>
+    </div>
+  </section>
 
-              <!-- Date -->
-              <div class="form-group">
-                <label for="date">Date <span class="required">*</span></label>
-                <input type="date" id="date" name="date" />
-                <small class="error-msg" id="error-date" aria-live="polite"></small>
-              </div>
+  <!-- Table Reservation Section -->
+  <section id="book" class="section section-alt">
+    <div class="container booking-layout">
+      <div class="booking-info">
+        <span class="eyebrow">RESERVATIONS</span>
+        <h2>Reserve Your Table</h2>
+        <p>Choose your date, live seating slot, and ambiance preference. Get an instant confirmation receipt saved right in your browser.</p>
 
-              <!-- Time Slot -->
-              <div class="form-group">
-                <label for="time">Time <span class="required">*</span></label>
-                <select id="time" name="time">
-                  <option value="">-- Select a time slot --</option>
-                  <option value="12:00 PM">12:00 PM</option>
-                  <option value="01:00 PM">01:00 PM</option>
-                  <option value="02:00 PM">02:00 PM</option>
-                  <option value="06:00 PM">06:00 PM</option>
-                  <option value="07:00 PM">07:00 PM</option>
-                  <option value="08:00 PM">08:00 PM</option>
-                  <option value="09:00 PM">09:00 PM</option>
-                  <option value="10:00 PM">10:00 PM</option>
-                </select>
-                <small class="error-msg" id="error-time" aria-live="polite"></small>
-              </div>
-
-              <!-- Party Size -->
-              <div class="form-group">
-                <label for="partySize">Party Size (Guests) <span class="required">*</span></label>
-                <input
-                  type="number"
-                  id="partySize"
-                  name="partySize"
-                  min="1"
-                  max="12"
-                  placeholder="1 to 12 guests"
-                />
-                <small class="error-msg" id="error-partySize" aria-live="polite"></small>
-              </div>
-
-              <!-- Special Requests (Optional) -->
-              <div class="form-group form-group-full">
-                <label for="notes">Special Requests (Optional)</label>
-                <textarea
-                  id="notes"
-                  name="notes"
-                  rows="3"
-                  placeholder="Window seat, birthday setup, allergies..."
-                ></textarea>
-              </div>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-full">Confirm Reservation</button>
-          </form>
-
-          <!-- Confirmation Screen (Hidden until valid submit) -->
-          <div id="confirmation-screen" class="confirmation-screen hidden" aria-live="polite">
-            <div class="success-badge">✓</div>
-            <h3>Reservation Confirmed!</h3>
-            <p class="confirm-subtitle">
-              Your table at <strong>Spice Route Bistro</strong> is reserved.
-              Here is your booking summary:
-            </p>
-
-            <div class="summary-box" id="booking-summary">
-              <!-- JavaScript will insert booking summary details here -->
-            </div>
-
-            <button type="button" id="new-booking-btn" class="btn btn-secondary">
-              Book Another Table
-            </button>
+        <div class="info-cards">
+          <div class="info-card">
+            <strong>Indoor Lounge</strong>
+            <span>Warm ambient lighting &amp; plush seating</span>
+          </div>
+          <div class="info-card">
+            <strong>Rooftop Terrace</strong>
+            <span>Open-air skyline views &amp; acoustic nights</span>
+          </div>
+          <div class="info-card">
+            <strong>Private Dining</strong>
+            <span>Dedicated host for celebrations &amp; groups</span>
           </div>
         </div>
       </div>
-    </section>
-  </main>
+
+      <!-- Booking Form Card -->
+      <div class="booking-card" id="bookingCard">
+        <form id="bookingForm" novalidate>
+          <h3>Guest &amp; Table Details</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guestName">Full Name *</label>
+              <input type="text" id="guestName" placeholder="e.g., Arjun Kumar" required />
+              <small class="error-msg" id="err-name"></small>
+            </div>
+            <div class="form-group">
+              <label for="guestContact">Email or Mobile *</label>
+              <input type="text" id="guestContact" placeholder="email@example.com or 9876543210" required />
+              <small class="error-msg" id="err-contact"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bookingDate">Select Date (Calendar) *</label>
+              <input type="date" id="bookingDate" required />
+              <small class="error-msg" id="err-date"></small>
+            </div>
+            <div class="form-group">
+              <label for="partySize">Guests (1–12) *</label>
+              <select id="partySize" required>
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6 Guests</option>
+                <option value="8">8 Guests</option>
+                <option value="10">10 Guests</option>
+                <option value="12">12 Guests</option>
+              </select>
+              <small class="error-msg" id="err-party"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Select Time Slot *</label>
+            <div class="slot-grid" id="timeSlots">
+              <button type="button" class="slot-btn" data-time="12:30 PM">12:30 PM</button>
+              <button type="button" class="slot-btn" data-time="01:30 PM">01:30 PM</button>
+              <button type="button" class="slot-btn" data-time="06:30 PM">06:30 PM</button>
+              <button type="button" class="slot-btn" data-time="07:30 PM">07:30 PM <span class="badge-fast">Fast</span></button>
+              <button type="button" class="slot-btn" data-time="08:30 PM">08:30 PM <span class="badge-fast">Fast</span></button>
+              <button type="button" class="slot-btn" data-time="09:30 PM">09:30 PM</button>
+            </div>
+            <input type="hidden" id="bookingTime" />
+            <small class="error-msg" id="err-time"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="seatingArea">Seating Preference</label>
+            <select id="seatingArea">
+              <option value="Indoor Lounge">Indoor Lounge</option>
+              <option value="Rooftop Terrace">Rooftop Terrace</option>
+              <option value="Private Dining">Private Dining</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="specialNotes">Special Requests (Optional)</label>
+            <textarea id="specialNotes" rows="2" placeholder="Birthday setup, window seat, dietary notes..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-full">Confirm Reservation</button>
+        </form>
+
+        <!-- Confirmation Receipt View -->
+        <div id="receiptView" class="receipt hidden">
+          <div class="receipt-top">
+            <img src="favicon.svg" alt="Tasty Bites" class="receipt-logo" />
+            <span class="receipt-status">✓ CONFIRMED</span>
+            <h3>Booking Receipt</h3>
+            <p class="ref-code">Ref ID: <strong id="recRef">TB-0000</strong></p>
+          </div>
+
+          <div class="receipt-divider"></div>
+
+          <div class="receipt-details">
+            <div><span>Guest Name</span><strong id="recName">—</strong></div>
+            <div><span>Contact</span><strong id="recContact">—</strong></div>
+            <div><span>Date</span><strong id="recDate">—</strong></div>
+            <div><span>Time Slot</span><strong id="recTime">—</strong></div>
+            <div><span>Party Size</span><strong id="recParty">—</strong></div>
+            <div><span>Seating</span><strong id="recSeating">—</strong></div>
+            <div><span>Notes</span><strong id="recNotes">None</strong></div>
+          </div>
+
+          <div class="receipt-divider"></div>
+
+          <div class="receipt-footer-note">
+            Please show this digital receipt at the host desk upon arrival. Tables are held for 15 minutes past the slot time.
+          </div>
+
+          <div class="receipt-actions no-print">
+            <button type="button" id="printReceiptBtn" class="btn btn-gold">Print / Save PDF</button>
+            <button type="button" id="newBookingBtn" class="btn btn-outline">Book Another Table</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Saved Bookings History -->
+  <section id="bookings-history" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">YOUR RESERVATIONS</span>
+        <h2>My Bookings</h2>
+        <p>Saved locally in your browser so you never lose your confirmation.</p>
+      </div>
+      <div id="historyList" class="history-grid"></div>
+      <p id="emptyHistoryMsg" class="empty-state">No reservations yet. Book your first table above!</p>
+    </div>
+  </section>
+
+  <!--Admin Portal-->
+  <section id="admin-portal" class="section section-alt no-print">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">STAFF ACCESS</span>
+        <h2>Admin Bookings Dashboard</h2>
+        <p>Sign in with your admin account to view, confirm, or cancel customer reservations.</p>
+      </div>
+
+      <div id="adminLoginBox" class="booking-card" style="max-width:460px;margin:0 auto;">
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminEmail">Admin Email</label>
+            <input type="email" id="adminEmail" required placeholder="admin@tastybites.com" />
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" required placeholder="••••••••" />
+          </div>
+          <small class="error-msg" id="adminErr"></small>
+          <button type="submit" class="btn btn-gold btn-full">Sign In to Admin</button>
+        </form>
+      </div>
+
+      <div id="adminDashboard" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+          <strong id="adminUserLabel" style="color:var(--gold-light);"></strong>
+          <div style="display:flex;gap:10px;">
+            <button type="button" id="refreshBookingsBtn" class="btn btn-outline btn-sm">Refresh</button>
+            <button type="button" id="adminLogoutBtn" class="btn btn-outline btn-sm">Logout</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);">
+            <thead>
+              <tr style="border-bottom:1px solid var(--border);text-align:left;">
+                <th style="padding:12px;">Ref</th>
+                <th style="padding:12px;">Guest</th>
+                <th style="padding:12px;">Contact</th>
+                <th style="padding:12px;">Date &amp; Time</th>
+                <th style="padding:12px;">Guests</th>
+                <th style="padding:12px;">Seating</th>
+                <th style="padding:12px;">Status</th>
+                <th style="padding:12px;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <p><strong>Spice Route Bistro</strong> · Open Daily: 12:00 PM – 11:00 PM</p>
-      <p class="footer-note">Demo project built with HTML, CSS, and JavaScript. No real personal data is stored.</p>
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="favicon.svg" alt="Tasty Bites" class="brand-icon" />
+        <span class="brand-name">Tasty Bites</span>
+      </div>
+      <p>© 2027 Tasty Bites Fine Dining. Crafted for seamless table reservations.</p>
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js"></script>
 </body>
 </html>

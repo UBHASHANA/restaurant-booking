@@ -1,369 +1,330 @@
-// ========== Menu Data (Grouped by Category) ==========
+const SUPABASE_URL = "https://lguarcmoobfvfqlpybz.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_vJe1ooaZaD8GQ-LtOmTpOQ_9to7hQZA";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+
 const MENU_ITEMS = [
-  {
-    id: 1,
-    name: "Crispy Paneer Tikka",
-    category: "Starters",
-    description: "Char-grilled cottage cheese cubes marinated in yogurt, ginger, and spices.",
-    price: "₹260",
-    isVeg: true,
-  },
-  {
-    id: 2,
-    name: "Pepper Chicken 65",
-    category: "Starters",
-    description: "South Indian spiced chicken bites tossed with curry leaves and crushed pepper.",
-    price: "₹320",
-    isVeg: false,
-  },
-  {
-    id: 3,
-    name: "Smoked Tomato Soup",
-    category: "Starters",
-    description: "Roasted heirloom tomatoes blended with basil and toasted sourdough croutons.",
-    price: "₹190",
-    isVeg: true,
-  },
-  {
-    id: 4,
-    name: "Malabar Prawn Curry",
-    category: "Mains",
-    description: "Slow-simmered coconut gravy with tamarind, served with steamed rice.",
-    price: "₹490",
-    isVeg: false,
-  },
-  {
-    id: 5,
-    name: "Paneer Butter Masala",
-    category: "Mains",
-    description: "Silky spiced tomato-cashew gravy paired with garlic naan.",
-    price: "₹380",
-    isVeg: true,
-  },
-  {
-    id: 6,
-    name: "Herb Grilled Chicken Bowl",
-    category: "Mains",
-    description: "Charred chicken breast, quinoa pilaf, roasted veggies, and lemon herb dressing.",
-    price: "₹420",
-    isVeg: false,
-  },
-  {
-    id: 7,
-    name: "Warm Gulab Jamun Skillet",
-    category: "Desserts",
-    description: "Cardamom-infused dumplings served warm with vanilla bean ice cream.",
-    price: "₹210",
-    isVeg: true,
-  },
-  {
-    id: 8,
-    name: "Dark Chocolate Tart",
-    category: "Desserts",
-    description: "Rich ganache tart finished with sea salt flakes and berry compote.",
-    price: "₹250",
-    isVeg: true,
-  },
-  {
-    id: 9,
-    name: "Filter Coffee Cold Brew",
-    category: "Drinks",
-    description: "Slow-steeped chicory-blend coffee poured over chilled milk.",
-    price: "₹160",
-    isVeg: true,
-  },
-  {
-    id: 10,
-    name: "Mint Lime Cooler",
-    category: "Drinks",
-    description: "Fresh lime juice, muddled mint leaves, sparkling water, and black salt.",
-    price: "₹140",
-    isVeg: true,
-  },
+  // Starters
+  { name: "Truffle Paneer Tikka", cat: "Starters", price: 380, veg: true, chef: true, desc: "Char-grilled cottage cheese finished with subtle truffle butter and mint chutney." },
+  { name: "Crispy Lotus Stem", cat: "Starters", price: 340, veg: true, chef: false, desc: "Honey-chilli glazed lotus crisps topped with toasted sesame." },
+  { name: "Malai Broccoli Bites", cat: "Starters", price: 320, veg: true, chef: false, desc: "Creamy cashew-cardamom marinated florets baked in the tandoor." },
+  { name: "Smoked Chicken Galouti", cat: "Starters", price: 440, veg: false, chef: true, desc: "Melt-in-mouth spiced medallions served over mini saffron paratha." },
+  { name: "Garlic Butter Prawns", cat: "Starters", price: 520, veg: false, chef: true, desc: "Pan-seared tiger prawns tossed in roasted garlic, herbs, and lemon butter." },
+
+  // Mains
+  { name: "Royal Paneer Lababdar", cat: "Mains", price: 460, veg: true, chef: true, desc: "Slow-simmered tomato-cashew gravy finished with cream and kasuri methi." },
+  { name: "Dal Tasty Bites (24-Hr)", cat: "Mains", price: 420, veg: true, chef: true, desc: "Black lentils slow-cooked overnight with cultured butter and mild spices." },
+  { name: "Wild Mushroom Masala", cat: "Mains", price: 440, veg: true, chef: false, desc: "Earthy button and shiitake mushrooms in a velvety roasted onion masala." },
+  { name: "Old Delhi Butter Chicken", cat: "Mains", price: 540, veg: false, chef: true, desc: "Tandoori chicken simmered in smoked tomato makhani gravy." },
+  { name: "Mutton Rogan Josh", cat: "Mains", price: 660, veg: false, chef: false, desc: "Kashmiri-style braised lamb infused with fennel, ginger, and saffron." },
+  { name: "Grilled Herb Salmon", cat: "Mains", price: 780, veg: false, chef: true, desc: "Pan-seared Atlantic salmon with lemon-dill veloute and asparagus." },
+
+  // Breads & Rice
+  { name: "Awadhi Veg Dum Biryani", cat: "Breads & Rice", price: 410, veg: true, chef: false, desc: "Aged basmati layered with spiced vegetables, saffron milk, and fried onions." },
+  { name: "Nizam Chicken Dum Biryani", cat: "Breads & Rice", price: 490, veg: false, chef: true, desc: "Sealed clay-pot biryani served with cooling burhani raita." },
+  { name: "Truffle Garlic Naan", cat: "Breads & Rice", price: 140, veg: true, chef: false, desc: "Fluffy tandoor-baked flatbread brushed with garlic truffle butter." },
+  { name: "Flaky Malabar Parotta", cat: "Breads & Rice", price: 110, veg: true, chef: false, desc: "Crisp, layered South Indian flatbread ideal for rich gravies." },
+
+  // Desserts
+  { name: "Molten Belgian Lava Cake", cat: "Desserts", price: 310, veg: true, chef: true, desc: "Warm dark chocolate cake paired with Madagascar vanilla bean gelato." },
+  { name: "Saffron Pistachio Tres Leches", cat: "Desserts", price: 290, veg: true, chef: true, desc: "Light sponge soaked in saffron-cardamom milk and toasted pistachios." },
+  { name: "Classic Tiramisu", cat: "Desserts", price: 340, veg: true, chef: false, desc: "Espresso-soaked savoiardi layered with whipped mascarpone cream." },
+
+  // Drinks
+  { name: "Rosemary Citrus Spritz", cat: "Drinks", price: 220, veg: true, chef: true, desc: "Refreshing sparkling orange, fresh lime, and charred rosemary sprig." },
+  { name: "Mango Chilli Cooler", cat: "Drinks", price: 210, veg: true, chef: false, desc: "Alphonso mango nectar balanced with lime juice and a hint of pink salt." },
+  { name: "Artisan Cold Brew", cat: "Drinks", price: 240, veg: true, chef: false, desc: "18-hour steeped single-origin Arabica coffee served over crystal ice." }
 ];
 
-const CATEGORIES = ["Starters", "Mains", "Desserts", "Drinks"];
-const STORAGE_KEY = "spiceRouteLatestBooking";
+const STORAGE_KEY = "tasty_bites_bookings_v1";
+let activeCategory = "All";
+let searchQuery = "";
+let vegOnly = false;
 
-// ========== DOM References ==========
-const menuContainer = document.getElementById("menu-container");
-const tabButtons = document.querySelectorAll(".tab-btn");
-const bookingForm = document.getElementById("booking-form");
-const confirmationScreen = document.getElementById("confirmation-screen");
-const bookingSummary = document.getElementById("booking-summary");
-const newBookingBtn = document.getElementById("new-booking-btn");
-const dateInput = document.getElementById("date");
+const menuGrid = document.getElementById("menuGrid");
+const emptyMenuMsg = document.getElementById("emptyMenuMsg");
+const bookingDateInput = document.getElementById("bookingDate");
+const bookingForm = document.getElementById("bookingForm");
+const receiptView = document.getElementById("receiptView");
+const historyList = document.getElementById("historyList");
+const emptyHistoryMsg = document.getElementById("emptyHistoryMsg");
+const bookingCount = document.getElementById("bookingCount");
 
-// ========== Helpers ==========
-function getTodayISO() {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
+const todayStr = new Date().toISOString().split("T")[0];
+bookingDateInput.min = todayStr;
+bookingDateInput.value = todayStr;
 
-function escapeHTML(value) {
-  const div = document.createElement("div");
-  div.textContent = String(value);
-  return div.innerHTML;
-}
+function renderMenu() {
+  const filtered = MENU_ITEMS.filter((item) => {
+    const matchCat = activeCategory === "All" || item.cat === activeCategory;
+    const matchVeg = !vegOnly || item.veg;
+    const matchSearch =
+      item.name.toLowerCase().includes(searchQuery) ||
+      item.desc.toLowerCase().includes(searchQuery);
+    return matchCat && matchVeg && matchSearch;
+  });
 
-function generateBookingRef() {
-  const randomNum = Math.floor(1000 + Math.random() * 9000);
-  return `SRB-${randomNum}`;
-}
-
-// ========== Menu Rendering ==========
-function renderMenu(selectedCategory = "All") {
-  const categoriesToShow =
-    selectedCategory === "All" ? CATEGORIES : [selectedCategory];
-
-  menuContainer.innerHTML = "";
-
-  categoriesToShow.forEach((category) => {
-    const items = MENU_ITEMS.filter((item) => item.category === category);
-    if (items.length === 0) return;
-
-    const groupEl = document.createElement("div");
-    groupEl.className = "menu-group";
-
-    const headingEl = document.createElement("h3");
-    headingEl.className = "menu-group-title";
-    headingEl.textContent = category;
-
-    const gridEl = document.createElement("div");
-    gridEl.className = "menu-grid";
-
-    items.forEach((item) => {
-      const cardEl = document.createElement("article");
-      cardEl.className = "menu-card";
-
-      const badgeClass = item.isVeg ? "diet-veg" : "diet-nonveg";
-      const badgeLabel = item.isVeg ? "Veg" : "Non-Veg";
-
-      cardEl.innerHTML = `
+  menuGrid.innerHTML = filtered
+    .map(
+      (item) => `
+      <article class="menu-card">
         <div>
           <div class="menu-card-top">
-            <div>
-              <h4>${escapeHTML(item.name)}</h4>
-              <p>${escapeHTML(item.description)}</p>
-            </div>
-            <span class="menu-price">${escapeHTML(item.price)}</span>
+            <span class="diet-badge ${item.veg ? "veg" : "non-veg"}">${item.veg ? "VEG" : "NON-VEG"}</span>
+            ${item.chef ? '<span class="chef-tag">Chef\'s Special</span>' : ""}
           </div>
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
         </div>
-        <span class="diet-badge ${badgeClass}">${badgeLabel}</span>
-      `;
+        <div class="menu-card-bottom">
+          <span class="price">₹${item.price}</span>
+          <span class="cat-label">${item.cat}</span>
+        </div>
+      </article>
+    `
+    )
+    .join("");
 
-      gridEl.appendChild(cardEl);
-    });
-
-    groupEl.appendChild(headingEl);
-    groupEl.appendChild(gridEl);
-    menuContainer.appendChild(groupEl);
-  });
+  emptyMenuMsg.classList.toggle("hidden", filtered.length > 0);
 }
 
-// Category tab click handler
-tabButtons.forEach((btn) => {
+document.querySelectorAll(".tab").forEach((btn) => {
   btn.addEventListener("click", () => {
-    const category = btn.dataset.category;
-
-    tabButtons.forEach((b) => {
-      const isActive = b === btn;
-      b.classList.toggle("active", isActive);
-      b.setAttribute("aria-selected", String(isActive));
-    });
-
-    renderMenu(category);
+    document.querySelector(".tab.active").classList.remove("active");
+    btn.classList.add("active");
+    activeCategory = btn.dataset.category;
+    renderMenu();
   });
 });
 
-// ========== Validation ==========
-function setFieldError(fieldId, message) {
-  const input = document.getElementById(fieldId);
-  const errorEl = document.getElementById(`error-${fieldId}`);
-  const groupEl = input.closest(".form-group");
+document.getElementById("menuSearch").addEventListener("input", (e) => {
+  searchQuery = e.target.value.trim().toLowerCase();
+  renderMenu();
+});
 
-  errorEl.textContent = message;
-  groupEl.classList.toggle("has-error", Boolean(message));
+document.getElementById("vegOnlyToggle").addEventListener("change", (e) => {
+  vegOnly = e.target.checked;
+  renderMenu();
+});
+
+document.querySelectorAll(".slot-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".slot-btn").forEach((b) => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    document.getElementById("bookingTime").value = btn.dataset.time;
+    document.getElementById("err-time").textContent = "";
+  });
+});
+
+function getBookings() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
 }
 
-function isValidContact(value) {
-  const trimmed = value.trim();
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const digitsOnly = trimmed.replace(/[\s\-()+]/g, "");
-  const phonePattern = /^\d{7,15}$/;
-  return emailPattern.test(trimmed) || phonePattern.test(digitsOnly);
+function saveBookings(list) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  renderHistory();
 }
 
-function validateBookingForm(data) {
-  let isValid = true;
-  const today = getTodayISO();
+function renderHistory() {
+  const list = getBookings();
+  bookingCount.textContent = list.length;
 
-  // Full Name
-  if (!data.fullName.trim()) {
-    setFieldError("fullName", "Please enter your full name.");
-    isValid = false;
-  } else if (data.fullName.trim().length < 2) {
-    setFieldError("fullName", "Name must be at least 2 characters.");
-    isValid = false;
-  } else {
-    setFieldError("fullName", "");
-  }
-
-  // Contact (Email or Phone)
-  if (!data.contact.trim()) {
-    setFieldError("contact", "Please enter an email address or phone number.");
-    isValid = false;
-  } else if (!isValidContact(data.contact)) {
-    setFieldError("contact", "Enter a valid email (e.g., name@example.com) or phone number.");
-    isValid = false;
-  } else {
-    setFieldError("contact", "");
-  }
-
-  // Date
-  if (!data.date) {
-    setFieldError("date", "Please select a reservation date.");
-    isValid = false;
-  } else if (data.date < today) {
-    setFieldError("date", "Date cannot be in the past. Choose today or later.");
-    isValid = false;
-  } else {
-    setFieldError("date", "");
-  }
-
-  // Time
-  if (!data.time) {
-    setFieldError("time", "Please select a time slot.");
-    isValid = false;
-  } else {
-    setFieldError("time", "");
-  }
-
-  // Party Size
-  const guests = Number(data.partySize);
-  if (!data.partySize || Number.isNaN(guests)) {
-    setFieldError("partySize", "Please enter the number of guests.");
-    isValid = false;
-  } else if (!Number.isInteger(guests) || guests < 1 || guests > 12) {
-    setFieldError("partySize", "Party size must be between 1 and 12 guests.");
-    isValid = false;
-  } else {
-    setFieldError("partySize", "");
-  }
-
-  return isValid;
-}
-
-// ========== Confirmation Summary ==========
-function renderConfirmation(booking) {
-  bookingSummary.innerHTML = `
-    <div class="summary-row">
-      <span class="summary-label">Booking Reference</span>
-      <span class="summary-value">${escapeHTML(booking.refId)}</span>
-    </div>
-    <div class="summary-row">
-      <span class="summary-label">Guest Name</span>
-      <span class="summary-value">${escapeHTML(booking.fullName)}</span>
-    </div>
-    <div class="summary-row">
-      <span class="summary-label">Contact</span>
-      <span class="summary-value">${escapeHTML(booking.contact)}</span>
-    </div>
-    <div class="summary-row">
-      <span class="summary-label">Date</span>
-      <span class="summary-value">${escapeHTML(booking.date)}</span>
-    </div>
-    <div class="summary-row">
-      <span class="summary-label">Time</span>
-      <span class="summary-value">${escapeHTML(booking.time)}</span>
-    </div>
-    <div class="summary-row">
-      <span class="summary-label">Party Size</span>
-      <span class="summary-value">${escapeHTML(booking.partySize)} ${Number(booking.partySize) === 1 ? "Guest" : "Guests"}</span>
-    </div>
-    <div class="summary-row">
-      <span class="summary-label">Special Requests</span>
-      <span class="summary-value">${escapeHTML(booking.notes || "None")}</span>
-    </div>
-  `;
-
-  bookingForm.classList.add("hidden");
-  confirmationScreen.classList.remove("hidden");
-}
-
-// Form Submit
-bookingForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  const formData = {
-    fullName: document.getElementById("fullName").value,
-    contact: document.getElementById("contact").value,
-    date: dateInput.value,
-    time: document.getElementById("time").value,
-    partySize: document.getElementById("partySize").value,
-    notes: document.getElementById("notes").value.trim(),
-  };
-
-  if (!validateBookingForm(formData)) {
-    const firstError = bookingForm.querySelector(".has-error input, .has-error select");
-    if (firstError) firstError.focus();
+  if (list.length === 0) {
+    historyList.innerHTML = "";
+    emptyHistoryMsg.classList.remove("hidden");
     return;
   }
 
-  const booking = {
-    refId: generateBookingRef(),
-    ...formData,
-  };
+  emptyHistoryMsg.classList.add("hidden");
+  historyList.innerHTML = list
+    .map(
+      (b) => `
+      <div class="history-card">
+        <div class="history-card-head">
+          <strong style="color: var(--gold-light)">${b.ref}</strong>
+          <button class="cancel-btn" onclick="cancelLocalBooking('${b.ref}')">Remove</button>
+        </div>
+        <p><strong>${b.name}</strong> • ${b.party} Guest(s)</p>
+        <p style="font-size:0.84rem; color:var(--muted)">${b.date} at ${b.time}</p>
+        <p style="font-size:0.8rem; color:var(--muted)">${b.seating}</p>
+      </div>
+    `
+    )
+    .join("");
+}
 
-  try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(booking));
-  } catch {
-    // Ignore storage quota/privacy mode issues
+window.cancelLocalBooking = function (ref) {
+  const updated = getBookings().filter((b) => b.ref !== ref);
+  saveBookings(updated);
+};
+
+bookingForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  let valid = true;
+
+  const name = document.getElementById("guestName").value.trim();
+  const contact = document.getElementById("guestContact").value.trim();
+  const date = document.getElementById("bookingDate").value;
+  const time = document.getElementById("bookingTime").value;
+  const party = document.getElementById("partySize").value;
+  const seating = document.getElementById("seatingArea").value;
+  const notes = document.getElementById("specialNotes").value.trim() || "None";
+
+  const clearErr = (id) => (document.getElementById(id).textContent = "");
+  ["err-name", "err-contact", "err-date", "err-time", "err-party"].forEach(clearErr);
+
+  if (name.length < 2) {
+    document.getElementById("err-name").textContent = "Please enter your full name.";
+    valid = false;
   }
 
-  renderConfirmation(booking);
-});
-
-// Clear error as user types/changes
-["fullName", "contact", "date", "time", "partySize"].forEach((fieldId) => {
-  const el = document.getElementById(fieldId);
-  el.addEventListener("input", () => setFieldError(fieldId, ""));
-  el.addEventListener("change", () => setFieldError(fieldId, ""));
-});
-
-// Reset to book another table
-newBookingBtn.addEventListener("click", () => {
-  try {
-    sessionStorage.removeItem(STORAGE_KEY);
-  } catch {
-    // Ignore storage issues
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+  const isPhone = /^[6-9]\d{9}$/.test(contact.replace(/\D/g, ""));
+  if (!isEmail && !isPhone) {
+    document.getElementById("err-contact").textContent = "Enter a valid email or 10-digit mobile number.";
+    valid = false;
   }
 
+  if (!date || date < todayStr) {
+    document.getElementById("err-date").textContent = "Please select today or a future date.";
+    valid = false;
+  }
+
+  if (!time) {
+    document.getElementById("err-time").textContent = "Please pick a time slot.";
+    valid = false;
+  }
+
+  if (!valid) return;
+
+  const ref = "TB-" + Math.floor(1000 + Math.random() * 9000);
+  const { error } = await sb.from("bookings").insert([
+    {
+      ref_code: ref,
+      guest_name: name,
+      contact,
+      booking_date: date,
+      time_slot: time,
+      party_size: Number(party),
+      seating_area: seating,
+      notes
+    }
+  ]);
+
+  if (error) {
+    document.getElementById("err-time").textContent = "Could not save booking. Please try again.";
+    return;
+  }
+
+  const booking = { ref, name, contact, date, time, party, seating, notes };
+  saveBookings([booking, ...getBookings()]);
+  showReceipt(booking);
+});
+
+function showReceipt(b) {
+  document.getElementById("recRef").textContent = b.ref;
+  document.getElementById("recName").textContent = b.name;
+  document.getElementById("recContact").textContent = b.contact;
+  document.getElementById("recDate").textContent = b.date;
+  document.getElementById("recTime").textContent = b.time;
+  document.getElementById("recParty").textContent = `${b.party} Guest(s)`;
+  document.getElementById("recSeating").textContent = b.seating;
+  document.getElementById("recNotes").textContent = b.notes;
+
+  bookingForm.classList.add("hidden");
+  receiptView.classList.remove("hidden");
+}
+
+document.getElementById("printReceiptBtn").addEventListener("click", () => {
+  window.print();
+});
+
+document.getElementById("newBookingBtn").addEventListener("click", () => {
   bookingForm.reset();
-  dateInput.min = getTodayISO();
-  confirmationScreen.classList.add("hidden");
+  bookingDateInput.value = todayStr;
+  document.getElementById("bookingTime").value = "";
+  document.querySelectorAll(".slot-btn").forEach((b) => b.classList.remove("selected"));
+  receiptView.classList.add("hidden");
   bookingForm.classList.remove("hidden");
 });
 
-// ========== Initial Boot ==========
-function init() {
-  dateInput.min = getTodayISO();
-  renderMenu("All");
+async function loadAdminBookings() {
+  const { data, error } = await sb
+    .from("bookings")
+    .select("*")
+    .order("created_at", { ascending: false });
 
-  try {
-    const saved = sessionStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (parsed && parsed.refId && parsed.fullName) {
-        renderConfirmation(parsed);
-      }
-    }
-  } catch {
-    // Ignore malformed storage data
+  const tbody = document.getElementById("adminBookingsBody");
+  if (!tbody) return;
+
+  if (error) {
+    tbody.innerHTML = `<tr><td colspan="8" style="padding:12px;color:var(--danger);">Failed to load bookings.</td></tr>`;
+    return;
   }
+
+  tbody.innerHTML = (data || [])
+    .map(
+      (row) => `
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:10px;color:var(--gold-light);">${row.ref_code}</td>
+        <td style="padding:10px;">${row.guest_name}</td>
+        <td style="padding:10px;">${row.contact}</td>
+        <td style="padding:10px;">${row.booking_date} • ${row.time_slot}</td>
+        <td style="padding:10px;">${row.party_size}</td>
+        <td style="padding:10px;">${row.seating_area}</td>
+        <td style="padding:10px;">${row.status}</td>
+        <td style="padding:10px;">
+          <button class="cancel-btn" onclick="updateBookingStatus('${row.id}', 'Cancelled')">Cancel</button>
+        </td>
+      </tr>
+    `
+    )
+    .join("");
 }
 
-init();
+window.updateBookingStatus = async function (id, status) {
+  const { error } = await sb.from("bookings").update({ status }).eq("id", id);
+  if (!error) loadAdminBookings();
+};
+
+const adminLoginForm = document.getElementById("adminLoginForm");
+if (adminLoginForm) {
+  adminLoginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+
+    if (error) {
+      document.getElementById("adminErr").textContent = error.message;
+      return;
+    }
+
+    document.getElementById("adminErr").textContent = "";
+    document.getElementById("adminLoginBox").classList.add("hidden");
+    document.getElementById("adminDashboard").classList.remove("hidden");
+    document.getElementById("adminUserLabel").textContent = `Signed in: ${data.user.email}`;
+    loadAdminBookings();
+  });
+}
+
+const refreshBookingsBtn = document.getElementById("refreshBookingsBtn");
+if (refreshBookingsBtn) {
+  refreshBookingsBtn.addEventListener("click", loadAdminBookings);
+}
+
+const adminLogoutBtn = document.getElementById("adminLogoutBtn");
+if (adminLogoutBtn) {
+  adminLogoutBtn.addEventListener("click", async () => {
+    await sb.auth.signOut();
+    document.getElementById("adminDashboard").classList.add("hidden");
+    document.getElementById("adminLoginBox").classList.remove("hidden");
+  });
+}
+
+renderMenu();
+renderHistory();

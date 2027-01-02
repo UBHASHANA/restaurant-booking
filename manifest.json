@@ -1,0 +1,17 @@
+{
+  "name": "Tasty Bites — Fine Dining & Reservations",
+  "short_name": "Tasty Bites",
+  "description": "Explore our curated menu and reserve your table at Tasty Bites.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d0d0d",
+  "theme_color": "#d4a243",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
